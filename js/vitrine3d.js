@@ -1,7 +1,7 @@
 // Vitrine 3D: uma joia por célula, todas num único canvas (viewport + scissor).
 // Passe o cursor para inclinar e acelerar; arraste para girar.
 import * as THREE from 'three';
-import { setupStudio, horseshoe, barbell, labret, clicker, captive, studPost, easeOutBack, runWhileVisible } from './jewelry.js';
+import { setupStudio, horseshoe, barbell, labret, clicker, captive, studPost, easeOutBack, runWhileVisible } from './jewelry.js?v=20261210';
 
 const grid = document.querySelector('.vitrine__grid');
 const canvas = grid && grid.querySelector('.vitrine__canvas');

@@ -2,7 +2,7 @@
 // As posições são relativas a essa área, então nada corta na borda da tela nem cobre o texto.
 // Passe o mouse para ver o nome da peça; clique para ir à vitrine.
 import * as THREE from 'three';
-import { setupStudio, captive, horseshoe, barbell, labret, clicker, stud, easeOutBack, runWhileVisible } from './jewelry.js';
+import { setupStudio, captive, horseshoe, barbell, labret, clicker, stud, easeOutBack, runWhileVisible } from './jewelry.js?v=20261210';
 
 const root = document.documentElement;
 const hero = document.querySelector('.hero');
