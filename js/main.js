@@ -339,15 +339,19 @@ if (!reduceMotion) {
       };
     });
 
-    // Protocolo: a foto do mapeamento "acende" até a etapa 02 (Mapeamento) chegar ao meio da tela
+    // Protocolo: a foto do mapeamento "acende" com a rolagem.
+    // Desktop: a foto fica fixa ao lado das etapas e acende até a etapa 02 (Mapeamento) chegar ao meio da tela.
+    // Celular: a foto vem antes das etapas, então acende enquanto ela mesma entra na tela.
     const mapImg = document.querySelector('.protocol__photo img');
     const mapStep = document.querySelector('.steps li:nth-child(2)');
     if (mapImg && mapStep) {
-      gsap.fromTo(mapImg, { filter: 'brightness(0.2) saturate(0.25)' }, {
+      const lightUp = (scrollTrigger) => gsap.fromTo(mapImg, { filter: 'brightness(0.3) saturate(0.35)' }, {
         filter: 'brightness(1) saturate(1)',
         ease: 'none',
-        scrollTrigger: { trigger: mapStep, start: 'top bottom', end: 'top 50%', scrub: true }
+        scrollTrigger: { ...scrollTrigger, scrub: true }
       });
+      mm.add('(min-width: 821px)', () => { lightUp({ trigger: mapStep, start: 'top bottom', end: 'top 50%' }); });
+      mm.add('(max-width: 820px)', () => { lightUp({ trigger: mapImg, start: 'top 95%', end: 'center 55%' }); });
     }
 
     // Etapas se iluminam uma a uma; a linha lateral acompanha
