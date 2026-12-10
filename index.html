@@ -274,26 +274,48 @@
     <section class="care" id="cuidados" aria-labelledby="cuidados-titulo">
       <div class="care__head">
         <h2 id="cuidados-titulo">Depois do furo</h2>
-        <p>Metade do resultado é o cuidado em casa. Qualquer sinal diferente, me chame logo.</p>
+        <p>Metade do resultado é o cuidado em casa. Qualquer sinal diferente, <a class="link" href="https://wa.me/5551995086792" target="_blank" rel="noopener">me chame no WhatsApp</a>.</p>
       </div>
-      <div class="care__col">
-        <h3>Faça</h3>
-        <ul>
-          <li>Limpe no banho com sabonete neutro ou glicerinado.</li>
-          <li>Hidrate o furo 2 a 3 vezes ao dia com cotonete e soro fisiológico.</li>
-          <li>Nos 5 primeiros dias, compressa de soro gelado para aliviar o inchaço.</li>
-          <li>A partir do 6º dia, compressa de soro morno.</li>
-          <li>Beba bastante água e mantenha uma boa alimentação.</li>
+
+      <!-- As duas fases da compressa. A régua de dias avança com a rolagem. -->
+      <div class="phases">
+        <div class="phases__track" aria-hidden="true">
+          <span class="phases__marker">Dia <b>1</b></span>
+          <ol class="phases__days">
+            <li>1</li><li>2</li><li>3</li><li>4</li><li>5</li><li>6</li><li>7</li><li>8</li><li>9</li><li>10</li>
+          </ol>
+        </div>
+        <article class="phase phase--cold">
+          <p class="phase__num" aria-hidden="true">1–5</p>
+          <p class="phase__when">Primeiros 5 dias</p>
+          <h3>Compressa de soro gelado</h3>
+          <p>Para aliviar o inchaço.</p>
+        </article>
+        <article class="phase phase--warm">
+          <p class="phase__num" aria-hidden="true">6+</p>
+          <p class="phase__when">A partir do 6º dia</p>
+          <h3>Compressa de soro morno</h3>
+          <p>Troque o gelado pelo morno.</p>
+        </article>
+      </div>
+
+      <div class="daily">
+        <h3 class="care__label">Todo dia</h3>
+        <ul class="daily__list">
+          <li><b>No banho</b> Limpe com sabonete neutro ou glicerinado.</li>
+          <li><b>2 a 3 vezes ao dia</b> Hidrate o furo com cotonete e soro fisiológico.</li>
+          <li><b>Sempre</b> Beba bastante água e mantenha uma boa alimentação.</li>
         </ul>
       </div>
-      <div class="care__col">
-        <h3>Evite</h3>
-        <ul>
-          <li>Mexer na joia sem necessidade ou com as mãos sujas.</li>
-          <li>Dormir sobre o piercing e roupas que fiquem roçando.</li>
-          <li>Mar e piscina durante a cicatrização.</li>
-          <li>Bebida alcoólica, carne de porco e frutos do mar.</li>
-          <li>Soro caseiro de água com sal.</li>
+
+      <div class="avoid">
+        <h3 class="care__label">Durante a cicatrização, evite</h3>
+        <ul class="avoid__list">
+          <li><span>Mexer na joia sem necessidade ou com as mãos sujas</span></li>
+          <li><span>Dormir sobre o piercing e usar roupas que fiquem roçando</span></li>
+          <li><span>Mar e piscina</span></li>
+          <li><span>Bebida alcoólica, carne de porco e frutos do mar</span></li>
+          <li><span>Soro caseiro de água com sal</span></li>
         </ul>
       </div>
     </section>

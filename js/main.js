@@ -77,6 +77,8 @@ if (splitTargets.length) {
 // o sublinhado do "Agende seu horário" se desenha quando o título chega
 const bookTitle = document.querySelector('.book__title');
 if (bookTitle) revealIO.observe(bookTitle);
+// cada item do "evite" é riscado quando entra na tela
+document.querySelectorAll('.avoid__list li').forEach((li) => revealIO.observe(li));
 
 // ---------- Barra superior ----------
 const bar = document.querySelector('.bar');
@@ -368,6 +370,26 @@ if (!reduceMotion) {
       ease: 'none',
       scrollTrigger: { trigger: '.steps', start: 'top 72%', end: 'bottom 72%', scrub: true }
     });
+
+    // Cuidados: a régua de dias avança com a rolagem; a fase do dia marcado fica acesa
+    const phases = document.querySelector('.phases');
+    if (phases) {
+      const marker = phases.querySelector('.phases__marker');
+      const dayNum = marker.querySelector('b');
+      const days = [...phases.querySelectorAll('.phases__days li')];
+      let current = 0;
+      const setDay = (p) => {
+        marker.style.left = `${5 + p * 90}%`;
+        const d = Math.min(10, Math.floor(p * 10) + 1);
+        if (d === current) return;
+        current = d;
+        dayNum.textContent = d;
+        days.forEach((li, i) => li.classList.toggle('is-today', i === d - 1));
+        phases.classList.toggle('is-warm', d >= 6);
+      };
+      setDay(0);
+      ScrollTrigger.create({ trigger: phases, start: 'top 75%', end: 'bottom 45%', onUpdate: (self) => setDay(self.progress) });
+    }
 
     // Bebê: a foto assenta (zoom suave) enquanto entra
     gsap.fromTo('.baby__photo img', { scale: 1.16 }, {
